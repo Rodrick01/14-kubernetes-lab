@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+data:
+  default.conf: |
+    server {
+    listen 80;
+    default_type text/plain;
+    location / {
+    return 200 "aca improvisando un poco con kubernetes, ya casi estamos\n";
+      }
+    }
