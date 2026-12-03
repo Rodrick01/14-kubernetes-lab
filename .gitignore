@@ -1,0 +1,18 @@
+# Secrets never go to git
+*secret*.yaml
+*secret*.yml
+*.key
+*.pem
+*.crt
+kubeconfig*
+*.kubeconfig
+.env
+.env.*
+
+# Downloads and local tools
+*.tar.gz
+get_helm.sh
+
+# Editors
+.vscode/
+.idea/
