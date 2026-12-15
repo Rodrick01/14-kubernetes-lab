@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db-pg
+  namespace: n8n
+spec:
+  selector:
+    matchLabels:
+      app: db-pg
+  serviceName: db-pg
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: db-pg
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:18.7
+        ports:
+        - containerPort: 5432
+          name: db-pg
+        env:
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: db-pg
+              key: POSTGRES_USER
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-pg
+              key: POSTGRES_PASSWORD
+        - name: POSTGRES_DB
+          valueFrom:
+            secretKeyRef:
+              name: db-pg
+              key: POSTGRES_DB
+        volumeMounts:
+        - name: db-pg
+          mountPath: /var/lib/postgresql
+  volumeClaimTemplates:
+  - metadata:
+      name: db-pg
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 10Gi
